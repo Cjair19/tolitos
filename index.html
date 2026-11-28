@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolito's Pizza Bar · Menú</title>
+<meta name="theme-color" content="#2a1710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lobster&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --perg:#f5e8c8; --perg2:#e8cd98;
+  --vino:#6f1420; --vino2:#450a11;
+  --cafe:#2e180e; --tinta:#5a3a28;
+  --oro:#b8812a; --oro2:#8a5d17; --oroclaro:#e3c07a;
+  --oliva:#58662a; --verde:#1c7a3e; --rojo:#b8302b;
+  --ruido:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .1  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#241410;font-family:'Cormorant Garamond',serif;color:var(--cafe);font-size:17px}
+.libro{max-width:520px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.6)}
+
+/* ===== PÁGINA BASE ===== */
+.pagina{
+  position:relative;min-height:100vh;padding:52px 34px 56px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  background:
+    var(--ruido),
+    radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(120,70,15,.32) 100%),
+    radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.45),transparent 50%),
+    linear-gradient(165deg,var(--perg),var(--perg2));
+}
+.pagina>*{position:relative;z-index:1}
+.pagina>.marco,.pagina>.nota{position:absolute}
+.pagina>.marco{inset:12px;pointer-events:none;z-index:0;border:2px solid var(--oro);border-radius:6px}
+.marco::before{content:"";position:absolute;inset:5px;border:1px solid var(--oro);opacity:.7;border-radius:3px}
+.marco svg{position:absolute;width:58px;height:58px;color:var(--oro2)}
+.marco .a{top:-3px;left:-3px}
+.marco .b{top:-3px;right:-3px;transform:scaleX(-1)}
+.marco .c{bottom:-3px;left:-3px;transform:scaleY(-1)}
+.marco .d{bottom:-3px;right:-3px;transform:scale(-1,-1)}
+.nota{color:var(--oro);opacity:.55;font-size:24px;font-family:'Playfair Display',serif;pointer-events:none;animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.n1{left:26px;top:30%}.n2{right:26px;top:46%;animation-delay:1.2s}.n3{left:26px;top:64%;animation-delay:2.4s}.n4{right:26px;top:22%;animation-delay:3.6s}
+
+.div{display:block;width:190px;height:17px;margin:2px auto 8px;color:var(--oro2)}
+.olivo{display:block;width:150px;height:46px}
+.olivo.esp{transform:scaleX(-1)}
+.par-olivos{display:flex;justify-content:center;gap:10px}
+.bandera{width:130px;height:5px;margin:8px auto;background:linear-gradient(90deg,var(--verde) 33.3%,#fbf5e6 33.3% 66.6%,var(--rojo) 66.6%);border-radius:3px;box-shadow:0 0 0 1px rgba(46,24,14,.25)}
+
+/* ===== PORTADA ===== */
+.portada{justify-content:center;text-align:center}
+.rayos{position:absolute!important;left:50%;top:14%;width:560px;height:560px;transform:translateX(-50%);z-index:0!important;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(184,129,42,.2) 0 3deg,transparent 3deg 10deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%)}
+.sombrero{width:150px;margin:6px auto 0;filter:drop-shadow(0 6px 4px rgba(0,0,0,.28))}
+.sombrero img{width:100%;display:block}
+.sombrero svg{width:100%;display:block}
+.logo{font-family:'Lobster',cursive;font-size:74px;line-height:1;color:#1d0c07;text-shadow:2px 3px 0 rgba(184,129,42,.45);margin-top:-6px}
+.cinta{width:min(340px,92%);margin:8px auto 4px;display:block;filter:drop-shadow(0 5px 3px rgba(0,0,0,.25))}
+.menu-t{font-family:'Lobster',cursive;font-size:60px;line-height:1;margin-top:10px}
+.pizzeria{font-family:'Cinzel',serif;font-weight:700;font-size:19px;letter-spacing:.28em;text-transform:uppercase;margin-top:6px;padding-left:.28em}
+.tag{font-style:italic;font-weight:600;font-size:17px;line-height:1.35;color:var(--tinta);margin-top:2px}
+.pedido{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:20px;color:var(--vino);margin-top:18px}
+.wa{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:9px 26px 9px 12px;border-radius:50px;text-decoration:none;color:#fbeed0;
+  font-family:'Cinzel',serif;font-weight:900;font-size:27px;letter-spacing:.06em;
+  background:linear-gradient(var(--vino),var(--vino2));border:2px solid var(--oro);box-shadow:0 6px 0 rgba(0,0,0,.22),inset 0 0 0 3px rgba(227,192,122,.18);transition:transform .15s,box-shadow .15s}
+.wa:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.wa i{width:40px;height:40px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.wa svg{width:22px;height:22px;fill:#fff}
+.dom{margin-top:16px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--vino);padding:7px 18px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro)}
+.bajar{margin-top:22px;font-size:14px;font-style:italic;color:var(--oro2);animation:flota 2s ease-in-out infinite}
+.entra>*{opacity:0;animation:sube .9s cubic-bezier(.2,.7,.2,1) forwards}
+.entra>*:nth-child(1){animation-delay:.05s}.entra>*:nth-child(2){animation-delay:.15s}.entra>*:nth-child(3){animation-delay:.25s}
+.entra>*:nth-child(4){animation-delay:.35s}.entra>*:nth-child(5){animation-delay:.45s}.entra>*:nth-child(6){animation-delay:.55s}
+.entra>*:nth-child(7){animation-delay:.65s}.entra>*:nth-child(8){animation-delay:.75s}.entra>*:nth-child(9){animation-delay:.85s}
+.entra>*:nth-child(10){animation-delay:.95s}.entra>*:nth-child(11){animation-delay:1.05s}.entra>*:nth-child(12){animation-delay:1.15s}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ===== PLACA DE TÍTULO ===== */
+.placa{margin:0 0 6px;padding:14px 40px 12px;text-align:center;background:linear-gradient(#1c1511,#120d0a);color:var(--oroclaro);
+  font-family:'Cinzel',serif;font-weight:700;letter-spacing:.14em;line-height:1.05;border:2px solid var(--oro);border-radius:8px;
+  box-shadow:0 6px 0 rgba(0,0,0,.2),inset 0 0 0 4px #1c1511,inset 0 0 0 5px rgba(184,129,42,.7)}
+.placa small{display:block;font-size:16px;font-weight:500;letter-spacing:.38em;padding-left:.38em}
+.placa b{display:block;font-size:36px;font-weight:900;letter-spacing:.2em;padding-left:.2em}
+
+/* ===== MENÚ DE PIZZAS ===== */
+.caja{width:100%;margin:14px 0 6px;padding:14px 14px 16px;text-align:center;border:1.5px solid var(--vino);border-radius:6px;background:rgba(255,250,235,.35);outline:1px solid rgba(111,20,32,.3);outline-offset:-6px}
+.caja h2{font-family:'Cinzel',serif;font-weight:900;font-size:27px;letter-spacing:.22em;padding-left:.22em;color:var(--cafe)}
+.pizza{display:block;width:100%;background:none;border:0;padding:9px 6px 10px;font:inherit;color:inherit;cursor:pointer;border-radius:8px;transition:background .25s,transform .15s}
+.pizza b{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:23px;line-height:1.1;background:linear-gradient(var(--oro),var(--oro)) 0 100%/0 2px no-repeat;transition:background-size .35s;padding-bottom:2px}
+.pizza svg{width:15px;height:15px;fill:var(--oro2);vertical-align:-1px;margin-left:7px}
+.pizza span{display:block;font-style:italic;font-weight:600;font-size:15.5px;line-height:1.25;color:var(--tinta);margin-top:3px;padding:0 6px}
+.pizza:hover b,.pizza:focus-visible b{background-size:100% 2px}
+.pizza:hover,.pizza:focus-visible{background:rgba(111,20,32,.07);outline:none}
+.pizza:active{transform:scale(.975)}
+.pista{margin-top:14px;font-style:italic;font-size:15px;color:var(--vino);text-align:center}
+.pie{margin-top:16px;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:var(--tinta);line-height:1.8}
+
+/* ===== PRECIOS ===== */
+.banda{margin:12px 0 6px;padding:10px 40px;color:#f6e4b6;font-family:'Cinzel',serif;font-weight:900;font-size:21px;letter-spacing:.14em;text-align:center;
+  background:linear-gradient(var(--vino),var(--vino2));clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
+.cat-wrap{width:100%;margin-top:16px}
+.tit-cat{position:relative;z-index:2;display:table;margin:0 auto -17px;padding:5px 40px;background:linear-gradient(var(--vino),var(--vino2));color:#f6e4b6;
+  font-family:'Cinzel',serif;font-weight:900;font-size:19px;letter-spacing:.2em;padding-left:calc(40px + .2em);border-radius:30px;border:2px solid var(--oro);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.precios{display:grid;grid-template-columns:repeat(3,1fr);padding:30px 2px 14px;border:1.5px solid var(--vino);border-radius:6px;background:rgba(255,250,235,.4);outline:1px solid rgba(111,20,32,.3);outline-offset:-6px}
+.precios>div{text-align:center;padding:0 2px;border-right:1px solid rgba(111,20,32,.4)}
+.precios>div:last-child{border:0}
+.precios em{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:15px}
+.precios small{display:block;font-size:14px;font-style:italic;color:var(--tinta);line-height:1.2}
+.precios strong{display:block;font-family:'Cinzel',serif;font-weight:900;font-size:34px;line-height:1.15;color:var(--vino);margin:3px 0 1px}
+.precios strong sup{font-size:.5em;vertical-align:.7em;margin-right:1px}
+
+/* ===== BEBIDAS ===== */
+.t-grande{font-family:'Lobster',cursive;font-size:62px;line-height:1;margin:2px 0 4px}
+.sec-b{width:100%;margin-top:16px}
+.sec-b h3{font-family:'Cinzel',serif;font-weight:700;font-size:15px;letter-spacing:.3em;text-transform:uppercase;text-align:center;color:var(--oro2);padding-left:.3em}
+.fila{display:flex;align-items:baseline;gap:8px;margin:8px 0}
+.fila .n{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;line-height:1.2}
+.fila .pt{flex:1;min-width:14px;border-bottom:2px dotted rgba(46,24,14,.4);transform:translateY(-4px)}
+.fila .p{font-family:'Cinzel',serif;font-weight:900;font-size:20px;color:var(--vino);white-space:nowrap}
+.sub-b{text-align:center;font-style:italic;font-weight:600;font-size:15.5px;color:var(--tinta);margin:-2px 0 4px}
+.reg{border:0;border-top:1px solid rgba(46,24,14,.35);margin:10px 24px}
+
+/* ===== TOLITO ===== */
+.t-nombre{font-family:'Playfair Display',serif;font-weight:700;font-size:34px;letter-spacing:.04em;margin:10px 0 4px}
+.versos{max-width:340px;text-align:center;font-weight:700;font-size:21px;line-height:1.5;font-style:italic;margin-top:14px;color:var(--cafe)}
+.versos p+p{margin-top:4px}
+.retrato{margin-top:20px;width:min(300px,88%)}
+.retrato img{width:100%;display:block;filter:drop-shadow(0 6px 5px rgba(0,0,0,.25))}
+.palos{font-family:'Playfair Display',serif;font-size:44px;letter-spacing:.35em;padding-left:.35em;color:var(--vino);opacity:.8;margin-top:24px}
+
+/* ===== SABINA ===== */
+.sabina{justify-content:center;text-align:center}
+.sab-img{width:min(320px,90%);margin:10px auto}
+.sab-img img{width:100%;display:block}
+.silueta{width:240px;height:240px;border-radius:50% 50% 42% 42%;margin:8px auto 14px;display:grid;place-items:center;
+  background:repeating-linear-gradient(0deg,var(--vino2) 0 5px,transparent 5px 13px);box-shadow:inset 0 0 0 3px var(--vino2)}
+.silueta p{font-family:'Lobster',cursive;font-size:28px;line-height:1.05;background:var(--perg);padding:12px 18px;border-radius:50%;transform:rotate(-6deg);color:var(--cafe)}
+.firma{font-family:'Lobster',cursive;font-size:88px;line-height:1;color:var(--vino);transform:rotate(-6deg);margin-top:6px}
+
+/* ===== NAVEGACIÓN ===== */
+.nav{position:fixed;right:max(8px,calc(50% - 260px + 5px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:5}
+.nav a{width:10px;height:10px;border-radius:50%;background:transparent;border:1.5px solid var(--vino);transition:.25s}
+.nav a.on{background:var(--vino);transform:scale(1.4)}
+
+/* ===== REVEAL ===== */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+
+/* ===== POP UP ===== */
+.velo{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:50;background:rgba(18,7,3,.82);backdrop-filter:blur(4px)}
+.velo.on{display:flex;animation:vel .25s}
+@keyframes vel{from{opacity:0}}
+.tarjeta{position:relative;width:100%;max-width:390px;padding:22px 20px 22px;text-align:center;border-radius:10px;border:2px solid var(--oro);
+  background:var(--ruido),linear-gradient(160deg,var(--perg),var(--perg2));box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 6px transparent,inset 0 0 0 7px rgba(184,129,42,.6);
+  animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.7) translateY(20px);opacity:0}}
+.foto{width:100%;aspect-ratio:1/1;border-radius:6px;overflow:hidden;display:grid;place-items:center;border:2px solid var(--vino);box-shadow:0 0 0 4px var(--perg),0 0 0 5px var(--oro);background:radial-gradient(circle,#fff3d6,#e3c58a)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;animation:zoom 6s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.foto .vacia{color:var(--tinta);font-style:italic;font-size:17px;line-height:1.3}
+.foto .vacia svg{width:60px;height:60px;fill:var(--oro);display:block;margin:0 auto 8px;opacity:.8}
+.tarjeta h3{font-family:'Lobster',cursive;font-weight:400;font-size:36px;line-height:1.1;margin-top:20px}
+.tarjeta .ing{font-style:italic;font-weight:600;font-size:17px;line-height:1.3;color:var(--tinta);margin:4px 6px 0}
+.tarjeta .tam{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro);padding:8px 0}
+.tarjeta .tam div+div{border-left:1px solid rgba(184,129,42,.6)}
+.tarjeta .tam em{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:13px}
+.tarjeta .tam strong{display:block;font-family:'Cinzel',serif;font-weight:900;font-size:23px;color:var(--vino);line-height:1.2}
+.cerrar{position:absolute;top:-15px;right:-10px;width:38px;height:38px;border-radius:50%;border:2px solid var(--oro);background:linear-gradient(var(--vino),var(--vino2));color:#f6e4b6;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+
+@media(max-width:380px){.logo{font-size:60px}.wa{font-size:23px}.pagina{padding:48px 26px 52px}.placa b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.entra>*{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== SÍMBOLOS SVG REUTILIZABLES ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1827"/><stop offset="1" stop-color="#4a0b13"/></linearGradient>
+
+  <symbol id="olivo" viewBox="0 0 200 60">
+    <path d="M4 44C50 40 110 31 193 15" fill="none" stroke="#4b5724" stroke-width="2.2" stroke-linecap="round"/>
+    <g style="fill:var(--oliva)">
+      <ellipse cx="30" cy="34" rx="15" ry="5.5" transform="rotate(-38 30 34)"/>
+      <ellipse cx="62" cy="28" rx="15" ry="5.5" transform="rotate(-32 62 28)"/>
+      <ellipse cx="97" cy="23" rx="15" ry="5.5" transform="rotate(-30 97 23)"/>
+      <ellipse cx="133" cy="18" rx="15" ry="5.5" transform="rotate(-27 133 18)"/>
+      <ellipse cx="168" cy="12" rx="14" ry="5" transform="rotate(-24 168 12)"/>
+      <ellipse cx="46" cy="49" rx="15" ry="5.5" transform="rotate(30 46 49)"/>
+      <ellipse cx="82" cy="42" rx="15" ry="5.5" transform="rotate(27 82 42)"/>
+      <ellipse cx="118" cy="36" rx="15" ry="5.5" transform="rotate(25 118 36)"/>
+      <ellipse cx="153" cy="30" rx="14" ry="5" transform="rotate(22 153 30)"/>
+    </g>
+    <g fill="#2a1a12">
+      <path d="M72 41v6" stroke="#4b5724" stroke-width="1.5"/><ellipse cx="72" cy="53" rx="5" ry="7"/>
+      <path d="M128 31v6" stroke="#4b5724" stroke-width="1.5"/><ellipse cx="128" cy="43" rx="5" ry="7"/>
+    </g>
+  </symbol>
+
+  <symbol id="esquina" viewBox="0 0 90 90">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 88V44C6 22 22 6 44 6H88"/>
+      <path d="M17 88V52C17 32 32 17 52 17H88" opacity=".55"/>
+      <path d="M28 28c0-8 8-12 13-7 4 5-2 11-7 9-3-1-3-5-1-6"/>
+    </g>
+    <circle cx="6" cy="88" r="2.6" fill="currentColor"/><circle cx="88" cy="6" r="2.6" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="divisor" viewBox="0 0 240 20">
+    <g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 10H100"/><path d="M140 10H236"/></g>
+    <path d="M120 3l7 7-7 7-7-7z" fill="currentColor"/>
+    <circle cx="104" cy="10" r="2" fill="currentColor"/><circle cx="136" cy="10" r="2" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="camara" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+
+  <symbol id="telefono" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></symbol>
+</defs>
+</svg>
+
+<div class="libro">
+
+<!-- 1 · PORTADA -->
+<section class="pagina portada" id="p1">
+  <div class="rayos"></div>
+  <span class="nota n1">♪</span><span class="nota n2">♫</span><span class="nota n3">♬</span><span class="nota n4">♪</span>
+  <div class="entra" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <div class="par-olivos"><svg class="olivo" viewBox="0 0 200 60"><use href="#olivo"/></svg><svg class="olivo esp" viewBox="0 0 200 60"><use href="#olivo"/></svg></div>
+    <div class="sombrero">
+      <img src="img/sombrero.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg viewBox="0 0 120 80" style="display:none"><path d="M26 54C26 20 44 6 62 6s36 14 36 48z" fill="#3b1f12"/><path d="M8 57c24-9 80-9 104 0-12 11-92 11-104 0z" fill="#2a150c"/><path d="M27 48h70v7H27z" fill="#7a1620"/></svg>
+    </div>
+    <div class="logo">Tolito's</div>
+    <svg class="cinta" viewBox="0 0 340 82" role="img" aria-label="Pizza Bar">
+      <polygon points="4,24 62,24 62,72 4,72 24,48" fill="#3a0910"/>
+      <polygon points="336,24 278,24 278,72 336,72 316,48" fill="#3a0910"/>
+      <rect x="36" y="10" width="268" height="50" fill="url(#gv)" stroke="#b8812a" stroke-width="2"/>
+      <rect x="43" y="16" width="254" height="38" fill="none" stroke="#e3c07a" stroke-width="1" opacity=".6"/>
+      <text x="170" y="45" text-anchor="middle" font-family="'Playfair Display',serif" font-style="italic" font-weight="700" font-size="30" fill="#f6e6bd">Pizza Bar</text>
+    </svg>
+    <svg class="div" viewBox="0 0 240 20"><use href="#divisor"/></svg>
+    <div class="menu-t">Menú</div>
+    <div class="pizzeria">Pizzería Artesanal</div>
+    <div class="bandera"></div>
+    <div class="tag">Authentic Italian Flavor • Since 2026<br>El Coyol, Veracruz</div>
+    <div class="pedido">Haz tu pedido</div>
+    <a class="wa" href="https://wa.me/522294194855" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><use href="#telefono"/></svg></i>229 419 4855</a>
+    <div class="dom">Servicio a domicilio</div>
+    <div class="bajar">desliza para ver el menú ⌄</div>
+  </div>
+</section>
+
+<!-- 2 · MENÚ DE PIZZAS -->
+<section class="pagina" id="p2">
+  <span class="nota n1">♪</span><span class="nota n2">♫</span>
+  <div class="placa"><small>MENÚ DE</small><b>PIZZAS</b></div>
+  <div class="bandera"></div>
+  <div id="lista" style="width:100%"></div>
+  <div class="pista">Toca el nombre de una pizza para ver su foto</div>
+  <div class="pie">Desde 2026 • Ingredientes frescos<br>Hecho con pasión</div>
+</section>
+
+<!-- 3 · TAMAÑOS Y PRECIOS -->
+<section class="pagina" id="p3">
+  <div class="placa"><small>MENÚ DE</small><b>PIZZAS</b></div>
+  <div class="bandera"></div>
+  <div class="banda">TAMAÑOS Y PRECIOS</div>
+  <div id="precios" style="width:100%"></div>
+  <div class="pie" style="margin-top:22px">Desde 2026 • Ingredientes frescos<br>Hecho con pasión</div>
+</section>
+
+<!-- 4 · BEBIDAS -->
+<section class="pagina" id="p4">
+  <span class="nota n1">♪</span><span class="nota n2">♫</span><span class="nota n3">♬</span>
+  <div class="par-olivos"><svg class="olivo" viewBox="0 0 200 60"><use href="#olivo"/></svg><svg class="olivo esp" viewBox="0 0 200 60"><use href="#olivo"/></svg></div>
+  <h1 class="t-grande">Bebidas</h1>
+  <svg class="div" viewBox="0 0 240 20"><use href="#divisor"/></svg>
+  <div id="bebidas" style="width:100%"></div>
+</section>
+
+<!-- 5 · TOLITO -->
+<section class="pagina" id="p5">
+  <span class="nota n1">♪</span><span class="nota n2">♫</span><span class="nota n3">♬</span>
+  <div class="par-olivos"><svg class="olivo" viewBox="0 0 200 60"><use href="#olivo"/></svg><svg class="olivo esp" viewBox="0 0 200 60"><use href="#olivo"/></svg></div>
+  <div class="t-nombre">Tolito</div>
+  <svg class="div" viewBox="0 0 240 20"><use href="#divisor"/></svg>
+  <div class="versos rev">
+    <p>Mago de las barajas y la sonrisa</p>
+    <p>Malabarista errante de las plazuelas</p>
+    <p>Corazón que le sale por la camisa</p>
+    <p>Botas de andar sin prisa ni media suela</p>
+  </div>
+  <div class="retrato rev">
+    <img src="img/mago.png" alt="Tolito" onerror="this.parentNode.style.display='none';document.getElementById('palos').style.display='block'">
+  </div>
+  <div class="palos" id="palos" style="display:none">♠ ♥ ♣ ♦</div>
+</section>
+
+<!-- 6 · SABINA -->
+<section class="pagina sabina" id="p6">
+  <span class="nota n1">♪</span><span class="nota n2">♫</span><span class="nota n3">♬</span><span class="nota n4">♪</span>
+  <div class="par-olivos"><svg class="olivo" viewBox="0 0 200 60"><use href="#olivo"/></svg><svg class="olivo esp" viewBox="0 0 200 60"><use href="#olivo"/></svg></div>
+  <div class="sab-img">
+    <img src="img/sabina.png" alt="Sabina" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+    <div class="silueta" style="display:none"><p>ni tan<br>joven, ni<br>tan<br>viejo</p></div>
+  </div>
+  <div class="firma">Sabina.</div>
+  <svg class="div" viewBox="0 0 240 20" style="margin-top:22px"><use href="#divisor"/></svg>
+</section>
+
+</div>
+
+<nav class="nav" id="nav"></nav>
+
+<!-- POP UP -->
+<div class="velo" id="velo" aria-hidden="true">
+  <div class="tarjeta" role="dialog" aria-modal="true">
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+    <div class="foto" id="foto"></div>
+    <h3 id="pNombre"></h3>
+    <p class="ing" id="pIng"></p>
+    <div class="tam" id="pPrecios"></div>
+  </div>
+</div>
+
+<script>
+/* =========== DATOS (edita aquí precios, ingredientes o nombres) =========== */
+const TAMANOS=[["Personal","25 cm","4 rebanadas"],["Grande","35 cm","8 rebanadas"],["Extra Grande","45 cm","12 rebanadas"]];
+const CATS=[
+ {n:"Básicas",p:[100,170,260],pizzas:[
+  ["Pepperoni","pepperoni/mozzarella"],
+  ["Hawaiana","piña/jamón/mozzarella"],
+  ["3 Quesos","mozzarella/gouda/cheddar"],
+  ["Toscana","jamón/champiñones/mozzarella"]]},
+ {n:"Especiales",p:[120,190,280],pizzas:[
+  ["Italiana","salchicha italiana/pimiento morrón/aceituna negra/cebolla/mozzarella"],
+  ["Verona","pepperoni/jamón/aceituna negra/champiñones/mozzarella"],
+  ["Pastor","carne al pastor/piña/cebolla/mozzarella"],
+  ["Mexicana","chorizo/cebolla/jalapeño/mozzarella"],
+  ["Champiñón Especial","champiñones/salchicha italiana/cebolla/elote/parmesano/mozzarella"]]},
+ {n:"Premium",p:[150,220,300],pizzas:[
+  ["3 Carnes","pepperoni/chorizo/salchicha italiana/mozzarella"],
+  ["Boneless","Boneless Red Hot/Mango Habanero/BBQ/Ranch/mozzarella"],
+  ["Suprema","pepperoni/salami/champiñón/cebolla/pimiento/aceituna negra/mozzarella"],
+  ["Delizia","tocino/salami/pepperoni/champiñón/cebolla/mozzarella"],
+  ["Cuatro Estaciones","champiñón/pepperoni/tocino/tres quesos/mozzarella"]]}
+];
+const BEBIDAS=[
+ {t:"Refrescos",it:[{n:"Coca Cola 600 ml",p:"$40"},{n:"Coca Cola 3 lts",p:"$100"},{n:"Sidral 600 ml",p:"$40"},{n:"Sidral 2 lts",p:"$75"}]},
+ {t:"Aguas",it:[{n:"Agua de sabor 500 ml",p:"$35"},{n:"Agua mineral natural",p:"$40"},{n:"Agua mineral saborizada",p:"$35"}]},
+ {t:"Cervezas",it:[{n:"Cerveza 1/2",p:"$40"},{n:"Cerveza 1.2 lt",p:"$85"},{s:"Lager · Ámbar · Victoria · Corona"},{hr:1},
+   {n:"Miller · Modelo · Negra Modelo 1 lt",p:"$85"},
+   {n:"Bohemia's · Modelo y Negra M. · Stella 355 ml",p:"$45"}]},
+ {t:"Vino",it:[{n:"Copa de vino",p:"$60"}]}
+];
+
+/* =========== Construcción =========== */
+const DIV='<svg class="div" viewBox="0 0 240 20"><use href="#divisor"/></svg>';
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+// marcos con esquinas ornamentales
+document.querySelectorAll(".pagina").forEach(p=>{
+  const m=document.createElement("div");m.className="marco";
+  m.innerHTML=["a","b","c","d"].map(c=>`<svg class="${c}" viewBox="0 0 90 90"><use href="#esquina"/></svg>`).join("");
+  p.prepend(m);
+});
+
+document.getElementById("lista").innerHTML=CATS.map((c,ci)=>`
+  <section class="caja rev"><h2>${c.n.toUpperCase()}</h2>${DIV}
+  ${c.pizzas.map((z,zi)=>`<button class="pizza" data-c="${ci}" data-z="${zi}"><b>${z[0]}</b><svg viewBox="0 0 24 24"><use href="#camara"/></svg><span>${z[1].split("/").join(" · ")}</span></button>`).join("")}
+  </section>`).join("");
+
+document.getElementById("precios").innerHTML=CATS.map(c=>`
+  <div class="cat-wrap rev"><div class="tit-cat">${c.n.toUpperCase()}</div>
+  <div class="precios">${TAMANOS.map((t,i)=>`<div><em>${t[0]}</em><small>${t[1]}</small><strong><sup>$</sup>${c.p[i]}</strong><small>(${t[2]})</small></div>`).join("")}</div></div>`).join("");
+
+document.getElementById("bebidas").innerHTML=BEBIDAS.map(s=>`
+  <div class="sec-b rev"><h3>${s.t}</h3>
+  ${s.it.map(i=>i.hr?'<hr class="reg">':i.s?`<div class="sub-b">${i.s}</div>`:`<div class="fila"><span class="n">${i.n}</span><span class="pt"></span><span class="p">${i.p}</span></div>`).join("")}
+  </div>`).join("");
+
+/* =========== Pop up =========== */
+const velo=document.getElementById("velo");
+function abrir(ci,zi){
+  const c=CATS[ci], z=c.pizzas[zi], id=slug(z[0]), foto=document.getElementById("foto");
+  foto.innerHTML=`<img src="fotos/${id}.jpg" alt="Pizza ${z[0]}">`;
+  foto.firstChild.onerror=()=>{foto.innerHTML='<div class="vacia"><svg viewBox="0 0 24 24"><use href="#camara"/></svg>Foto próximamente</div>'};
+  document.getElementById("pNombre").textContent="Pizza "+z[0];
+  document.getElementById("pIng").textContent=z[1].split("/").join(" · ");
+  document.getElementById("pPrecios").innerHTML=TAMANOS.map((t,i)=>`<div><em>${t[0]}</em><strong>$${c.p[i]}</strong></div>`).join("");
+  velo.classList.add("on");velo.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+function cerrar(){velo.classList.remove("on");velo.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".pizza"); if(b) abrir(+b.dataset.c,+b.dataset.z);
+  if(e.target===velo||e.target.id==="cerrar") cerrar();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+
+/* =========== Navegación por puntos + aparición suave =========== */
+const pags=[...document.querySelectorAll(".pagina")];
+const nav=document.getElementById("nav");
+nav.innerHTML=pags.map(p=>`<a href="#${p.id}" aria-label="Página ${p.id.slice(1)}"></a>`).join("");
+const dots=[...nav.children];
+pags.forEach(p=>new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)dots.forEach(d=>d.classList.toggle("on",d.getAttribute("href")==="#"+p.id));
+}),{threshold:.5}).observe(p));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
