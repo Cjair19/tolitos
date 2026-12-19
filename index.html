@@ -6,7 +6,7 @@
 <title>Tolito's Pizza Bar · Menú</title>
 <meta name="theme-color" content="#2a1710">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lobster&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -56,7 +56,7 @@ body{background:#241410;font-family:'Cormorant Garamond',serif;color:var(--cafe)
 .rayos{position:absolute!important;left:50%;top:14%;width:560px;height:560px;transform:translateX(-50%);z-index:0!important;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,rgba(184,129,42,.2) 0 3deg,transparent 3deg 10deg);
   -webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%)}
-.sombrero{width:150px;margin:6px auto 0;filter:drop-shadow(0 6px 4px rgba(0,0,0,.28))}
+.sombrero{width:min(250px,72%);margin:6px auto 0;filter:drop-shadow(0 6px 4px rgba(0,0,0,.28))}
 .sombrero img{width:100%;display:block}
 .sombrero svg{width:100%;display:block}
 .logo{font-family:'Lobster',cursive;font-size:74px;line-height:1;color:#1d0c07;text-shadow:2px 3px 0 rgba(184,129,42,.45);margin-top:-6px}
@@ -232,7 +232,7 @@ body{background:#241410;font-family:'Cormorant Garamond',serif;color:var(--cafe)
   <div class="entra" style="display:flex;flex-direction:column;align-items:center;width:100%">
     <div class="par-olivos"><svg class="olivo" viewBox="0 0 200 60"><use href="#olivo"/></svg><svg class="olivo esp" viewBox="0 0 200 60"><use href="#olivo"/></svg></div>
     <div class="sombrero">
-      <img src="img/sombrero.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <img src="img/sombrero.png" alt="Tolito's Pizza Bar" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <svg viewBox="0 0 120 80" style="display:none"><path d="M26 54C26 20 44 6 62 6s36 14 36 48z" fill="#3b1f12"/><path d="M8 57c24-9 80-9 104 0-12 11-92 11-104 0z" fill="#2a150c"/><path d="M27 48h70v7H27z" fill="#7a1620"/></svg>
     </div>
    <!--  <div class="logo">Tolito's</div>
