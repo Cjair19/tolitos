@@ -191,6 +191,25 @@ img{pointer-events:none;-webkit-user-drag:none;user-drag:none;-webkit-user-selec
 .qty button{width:36px;height:36px;border:0;background:none;font-size:22px;font-weight:700;color:var(--vino);cursor:pointer}
 .qty span{min-width:28px;text-align:center;font-family:'Cinzel',serif;font-weight:900;font-size:18px}
 
+/* ===== ORILLA DE QUESO (interruptor) ===== */
+.orilla{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:10px 12px;border:1.5px solid var(--oro);border-radius:8px;background:rgba(255,250,235,.5);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:background .2s,border-color .2s}
+.orilla>span:first-child{flex:1}
+.orilla b{display:block;font-family:'Playfair Display',serif;font-size:17px;line-height:1.2}
+.orilla small{display:block;font-style:italic;color:var(--tinta);font-size:14.5px}
+.orilla .pr{font-family:'Cinzel',serif;font-weight:900;color:var(--vino);font-size:16px;white-space:nowrap}
+.orilla .sw{position:relative;flex:none;width:46px;height:26px;border-radius:50px;background:rgba(46,24,14,.25);transition:background .2s}
+.orilla .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.orilla.on{border-color:var(--vino);background:rgba(111,20,32,.08)}
+.orilla.on .sw{background:var(--vino)}
+.orilla.on .sw::after{transform:translateX(20px)}
+.item small.x,.resumen small.x{color:var(--vino);font-style:normal;font-weight:700}
+
+/* ===== AVISO DE ENVÍO ===== */
+.dom small{display:block;margin-top:3px;font-size:11px;letter-spacing:.16em;font-weight:600;color:var(--tinta)}
+.envio{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px;padding:10px 12px;border:1.5px dashed var(--vino);border-radius:8px;background:rgba(111,20,32,.07);font-size:16px;line-height:1.3;color:var(--cafe)}
+.envio span{font-size:22px;line-height:1}
+.envio b{color:var(--vino)}
+
 /* ===== BOTÓN + EN BEBIDAS ===== */
 .fila .mas{flex:none;align-self:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--oro);background:linear-gradient(var(--vino),var(--vino2));color:#f6e4b6;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .fila .mas:active{transform:scale(.9)}
@@ -334,7 +353,7 @@ body.hay .pagina{padding-bottom:100px}
     <div class="tag">Authentic Italian Flavor • Since 2026<br>El Coyol, Veracruz</div>
     <div class="pedido">Haz tu pedido</div>
     <a class="wa" href="https://wa.me/522294194855" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><use href="#telefono"/></svg></i>229 419 4855</a>
-    <div class="dom">Servicio a domicilio</div>
+    <div class="dom">Servicio a domicilio<small>Envío con costo extra</small></div>
     <div class="bajar">desliza para ver el menú ⌄</div>
   </div>
 </section>
@@ -409,6 +428,7 @@ body.hay .pagina{padding-bottom:100px}
     <h3 id="pNombre"></h3>
     <p class="ing" id="pIng"></p>
     <div class="tam sel" id="pPrecios"></div>
+    <button type="button" class="orilla" id="pOrilla" role="switch" aria-checked="false"><span><b>Orilla de queso</b><small>Rellena de mozzarella</small></span><span class="pr" id="pOrillaP"></span><span class="sw"></span></button>
     <div class="agrega">
       <div class="qty"><button id="pMenos" aria-label="Menos">−</button><span id="pQty">1</span><button id="pMas" aria-label="Más">+</button></div>
       <button class="btn" id="pAgregar"></button>
@@ -430,6 +450,7 @@ body.hay .pagina{padding-bottom:100px}
     <div id="carLista"></div>
     <div id="carForm">
       <div class="total"><span>Total productos</span><strong id="carTotal">$0</strong></div>
+      <div class="envio" id="carEnvio"><span aria-hidden="true">🛵</span><p><b>Envío a domicilio con costo extra.</b> Se calcula según la distancia y te lo confirmamos por WhatsApp cuando aceptemos tu pedido.</p></div>
       <label class="campo" id="cNombre"><span>Tu nombre</span><input type="text" id="inNombre" autocomplete="name" maxlength="60" placeholder="¿Cómo te llamamos?"><em class="errmsg">Escribe tu nombre</em></label>
       <div class="campo"><span>Entrega</span>
         <div class="entrega">
@@ -490,6 +511,7 @@ body.hay .pagina{padding-bottom:100px}
 <script>
 /* =========== DATOS (edita aquí precios, ingredientes o nombres) =========== */
 const TAMANOS=[["Personal","25 cm","4 rebanadas"],["Grande","35 cm","8 rebanadas"],["Extra Grande","45 cm","12 rebanadas"]];
+const ORILLA=[30,50,80]; // Orilla de queso (mozzarella): extra por tamaño, igual para todas las pizzas
 const CATS=[
  {n:"Básicas",p:[100,170,260],pizzas:[
   ["Pepperoni","pepperoni/mozzarella"],
@@ -566,7 +588,8 @@ function info(it){
   if(it.t==="p"){
     const c=CATS[it.c], z=c&&c.pizzas[it.z], t=TAMANOS[it.s];
     if(!z||!t)return null;
-    return {tipo:"Pizzas",n:"Pizza "+z[0],d:t[0]+" · "+t[1],p:c.p[it.s]};
+    const o=it.o===1;
+    return {tipo:"Pizzas",n:"Pizza "+z[0],d:t[0]+" · "+t[1],x:o?"Orilla de queso":"",p:c.p[it.s]+(o?ORILLA[it.s]:0)};
   }
   const s=BEBIDAS[it.s], b=s&&s.it[it.i];
   if(!b||!b.p)return null;
@@ -579,7 +602,7 @@ function cargar(){
     if(j&&j.datos)Object.keys(datos).forEach(k=>{if(typeof j.datos[k]==="string")datos[k]=j.datos[k]});
   }catch(e){}
 }
-const llave=it=>it.t==="p"?`p-${it.c}-${it.z}-${it.s}`:`b-${it.s}-${it.i}-${it.o||""}`;
+const llave=it=>it.t==="p"?`p-${it.c}-${it.z}-${it.s}-${it.o===1?1:0}`:`b-${it.s}-${it.i}-${it.o||""}`;
 function agregar(it,q){
   const k=llave(it), ex=carro.find(x=>llave(x)===k);
   if(ex)ex.q=Math.min(99,ex.q+q);else carro.push({...it,q});
@@ -605,7 +628,7 @@ function pintarCarrito(){
     const filas=carro.map((it,ix)=>({it,ix,f:info(it)})).filter(x=>x.f&&x.f.tipo===tipo);
     if(!filas.length)return;
     h+=`<div class="grupo">${tipo}</div>`+filas.map(({it,ix,f})=>`
-      <div class="item"><div><b>${esc(f.n)}</b>${f.d?`<small>${esc(f.d)}</small>`:""}</div><div class="pr">${money(f.p*it.q)}</div>
+      <div class="item"><div><b>${esc(f.n)}</b>${f.d?`<small>${esc(f.d)}</small>`:""}${f.x?`<small class="x">+ ${esc(f.x)}</small>`:""}</div><div class="pr">${money(f.p*it.q)}</div>
       <div class="ctl"><div class="qty"><button data-q="-1" data-ix="${ix}" aria-label="Quitar uno">−</button><span>${it.q}</span><button data-q="1" data-ix="${ix}" aria-label="Agregar uno">+</button></div><button class="quitar" data-del="${ix}">Quitar</button></div></div>`).join("");
   });
   cont.innerHTML=h;$("carTotal").textContent=money(t);
@@ -617,6 +640,7 @@ function abrirCarrito(){
   pintarUbi();
   document.querySelector(`input[name="ent"][value="${ent}"]`).checked=true;
   $("cDir").style.display=ent==="recoger"?"none":"";
+  $("carEnvio").style.display=ent==="recoger"?"none":"";
   $("cNombre").classList.remove("err");$("cDir").classList.remove("err");
   pintarCarrito();abrirVelo($("veloCar"));
 }
@@ -678,8 +702,9 @@ function pintarConf(){
     if(datos.dir)h+=`<p>🏠 ${esc(datos.dir)}</p>`;
     if(datos.ref)h+=`<p>🔎 ${esc(datos.ref)}</p>`;
   }
-  h+="<ul>"+carro.map(it=>{const f=info(it);return f?`<li><span>${it.q} × ${esc(f.n)}${f.d?` <small>(${esc(f.d)})</small>`:""}</span><b>${money(f.p*it.q)}</b></li>`:""}).join("")+"</ul>";
+  h+="<ul>"+carro.map(it=>{const f=info(it);return f?`<li><span>${it.q} × ${esc(f.n)}${f.d?` <small>(${esc(f.d)})</small>`:""}${f.x?` <small class="x">+ ${esc(f.x)}</small>`:""}</span><b>${money(f.p*it.q)}</b></li>`:""}).join("")+"</ul>";
   h+=`<div class="total"><span>Total productos</span><strong>${money(t)}</strong></div>`;
+  if(datos.ent==="domicilio")h+=`<p class="aviso">🛵 El costo de envío no está incluido. Te lo confirmaremos por WhatsApp junto con el total final.</p>`;
   if(datos.nota)h+=`<p>📝 ${esc(datos.nota)}</p>`;
   $("confResumen").innerHTML=h;
 }
@@ -700,11 +725,12 @@ function armarMensaje(){
     const fs=carro.map(it=>({it,f:info(it)})).filter(x=>x.f&&x.f.tipo===tipo);
     if(!fs.length)return;
     L.push(`${ico} *${tipo.toUpperCase()}*`);
-    fs.forEach(({it,f})=>L.push(`• ${it.q} × ${f.n}${f.d?` (${f.d})`:""} — ${money(f.p*it.q)}`));
+    fs.forEach(({it,f})=>L.push(`• ${it.q} × ${f.n}${f.d?` (${f.d})`:""}${f.x?` + ${f.x}`:""} — ${money(f.p*it.q)}`));
     L.push("");
   });
   L.push("━━━━━━━━━━━━━━━");
   L.push("💰 *TOTAL PRODUCTOS: "+money(t)+"*");
+  if(datos.ent==="domicilio")L.push("🛵 *Envío:* por calcular (pedido a domicilio)");
   if(datos.nota){L.push("");L.push("📝 *Comentarios:* "+datos.nota)}
   return L.join("\n");
 }
@@ -722,12 +748,16 @@ function confirmar(){
 }
 
 /* =========== Pop up de pizza =========== */
-let sel={c:0,z:0,s:1,q:1};
+let sel={c:0,z:0,s:1,q:1,o:0};
 function pintarSel(){
   const c=CATS[sel.c];
   $("pPrecios").innerHTML=TAMANOS.map((t,i)=>`<div data-tam="${i}" class="${i===sel.s?"on":""}" role="button" tabindex="0"><em>${t[0]}</em><strong>$${c.p[i]}</strong></div>`).join("");
   $("pQty").textContent=sel.q;
-  $("pAgregar").textContent="Agregar · "+money(c.p[sel.s]*sel.q);
+  const ex=sel.o?ORILLA[sel.s]:0;
+  $("pOrilla").classList.toggle("on",!!sel.o);
+  $("pOrilla").setAttribute("aria-checked",sel.o?"true":"false");
+  $("pOrillaP").textContent="+"+money(ORILLA[sel.s]);
+  $("pAgregar").textContent="Agregar · "+money((c.p[sel.s]+ex)*sel.q);
 }
 function abrir(ci,zi){
   const c=CATS[ci], z=c.pizzas[zi], id=slug(z[0]), foto=$("foto");
@@ -735,7 +765,7 @@ function abrir(ci,zi){
   foto.firstChild.onerror=()=>{foto.innerHTML='<div class="vacia"><svg viewBox="0 0 24 24"><use href="#camara"/></svg>Foto próximamente</div>'};
   $("pNombre").textContent="Pizza "+z[0];
   $("pIng").textContent=z[1].split("/").join(" · ");
-  sel={c:ci,z:zi,s:1,q:1};pintarSel();
+  sel={c:ci,z:zi,s:1,q:1,o:0};pintarSel();
   abrirVelo(velo);
 }
 
@@ -757,7 +787,8 @@ document.addEventListener("click",e=>{
   const tm=c("#pPrecios [data-tam]"); if(tm){sel.s=+tm.dataset.tam;pintarSel();return}
   if(c("#pMenos")){sel.q=Math.max(1,sel.q-1);pintarSel();return}
   if(c("#pMas")){sel.q=Math.min(99,sel.q+1);pintarSel();return}
-  if(c("#pAgregar")){agregar({t:"p",c:sel.c,z:sel.z,s:sel.s},sel.q);cerrarVelo(velo);toast("✓ Agregado a tu pedido");return}
+  if(c("#pOrilla")){sel.o=sel.o?0:1;pintarSel();return}
+  if(c("#pAgregar")){agregar({t:"p",c:sel.c,z:sel.z,s:sel.s,o:sel.o?1:0},sel.q);cerrarVelo(velo);toast("✓ Agregado a tu pedido");return}
   const m=c(".mas");
   if(m){
     const si=+m.dataset.s, ii=+m.dataset.i, bb=BEBIDAS[si].it[ii];
@@ -787,7 +818,7 @@ document.addEventListener("input",e=>{
   leerForm();
 });
 document.addEventListener("change",e=>{
-  if(e.target.name==="ent"){$("cDir").style.display=e.target.value==="recoger"?"none":"";leerForm()}
+  if(e.target.name==="ent"){const r=e.target.value==="recoger"?"none":"";$("cDir").style.display=r;$("carEnvio").style.display=r;leerForm()}
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){const a=[...document.querySelectorAll(".velo.on")].pop();if(a)cerrarVelo(a)}
